@@ -1,0 +1,80 @@
+/* Self-hosted fonts — put woff2 files in public/fonts/... */
+@font-face {
+  font-family: 'Amulya';
+  src: url('./fonts/Amulya-Light.otf') format('otf');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Amulya';
+  src: url('./fonts/Amulya-Medium.otf') format('otf');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Synonym';
+  src: url('./fonts/Synonym-Light.otf') format('otf');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Synonym';
+  src: url('./fonts/Synonym-Medium.otf') format('otf');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme variables */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+html.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+/* Apply colors globally */
+body {
+  @apply bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300;
+}
+
+/* Animated dot grid background (light & dark) */
+@layer utilities {
+  /* Light mode: faint gray dots */
+  .bg-grid-white {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='%23e5e7eb'%3E%3Cpath d='M0 .5H31.5V32'/%3E%3C/svg%3E");
+  }
+
+  /* Dark mode: faint dark dots */
+  .bg-grid-black {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='%233f3f46'%3E%3Cpath d='M0 .5H31.5V32'/%3E%3C/svg%3E");
+  }
+}
+
+html {
+  transition: background-color 0.2s, color 0.2s;
+}
+
+@layer components {
+  .heading {
+    @apply font-heading text-heading;
+  }
+
+  .subheading {
+    @apply font-body text-subheading;
+  }
+
+  .paragraph {
+    @apply font-body text-base ;
+  }
+}

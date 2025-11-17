@@ -1,0 +1,30 @@
+# Node modules
+client/node_modules/
+server/node_modules/
+
+# Next.js build
+client/.next/
+
+# Python virtual environment
+server/venv/
+
+# Environment variables
+*.env
+.env
+.env.local
+.env.development
+.env.production
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python cache
+__pycache__/
+*.pyc
